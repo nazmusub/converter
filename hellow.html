@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Graphics Cycle</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      line-height: 1.6;
+      background-color: #2980b9;
+
+
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+    }
+    .converter-section {
+      background: #f9f9f9;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #3498db;
+      margin-top: 0;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    input[type="file"] {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+    .note {
+      font-size: 14px;
+      color: #7f8c8d;
+      margin-top: 5px;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #7f8c8d;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>File Converter Developed by Graphics Cycle</h1>
+     <div class="converter-section">
+    <h2>PDF to Word Converter</h2>
+    <form action="https://pdfconvertergc-347697f205c4.herokuapp.com/pdfToWord" method="post" enctype="multipart/form-data" target="_blank">
+      <input type="file" name="file" accept=".pdf" required />
+      <span class="note">Accepts .pdf files (max 50MB)</span>
+      <button type="submit">Convert PDF to Word</button>
+    </form>
+  </div>
+  
+  <div class="converter-section">
+    <h2>Word to PDF Converter</h2>
+    <form action="https://pdfconvertergc-347697f205c4.herokuapp.com/wordToPdf" method="post" enctype="multipart/form-data" target="_blank">
+      <input type="file" name="file" accept=".docx,.doc" required />
+      <span class="note">Accepts .docx and .doc files (max 50MB)</span>
+      <button type="submit">Convert Word to PDF</button>
+    </form>
+  </div>
+
+   <div class="converter-section">
+    <h2>PDF to Excel Converter</h2>
+    <form action="https://pdfconvertergc-347697f205c4.herokuapp.com/pdfToExcel" method="post" enctype="multipart/form-data" target="_blank">
+      <input type="file" name="file" accept=".pdf" required />
+      <span class="note">Accepts .pdf files (max 50MB)</span>
+      <button type="submit">Convert PDF to Excel</button>
+    </form>
+  </div>
+
+  <div class="converter-section">
+    <h2>Excel to PDF Converter</h2>
+    <form action="https://pdfconvertergc-347697f205c4.herokuapp.com/excelToPdf" method="post" enctype="multipart/form-data" target="_blank">
+      <input type="file" name="file" accept=".xlsx,.xls" required />
+      <span class="note">Accepts .xlsx and .xls files (max 50MB)</span>
+      <button type="submit">Convert Excel to PDF</button>
+    </form>
+  </div>
+
+
+
+
+
+  <div class="footer">
+    <p>Graphics Cycle File Conversion Tool - Convert between Word, Excel and PDF formats</p>
+  </div>
+
+  <script>
+    // File size validation
+    document.querySelectorAll('input[type="file"]').forEach(input => {
+      input.addEventListener('change', function() {
+        if (this.files[0].size > 50 * 1024 * 1024) {
+          alert('File size exceeds 50MB limit');
+          this.value = '';
+        }
+      });
+    });
+
+ 
+    document.querySelectorAll('form').forEach(form => {
+      form.addEventListener('submit', function() {
+        const button = this.querySelector('button[type="submit"]');
+        button.disabled = true;
+        button.innerHTML = 'Converting...';
+        
+       
+        setTimeout(() => {
+          button.disabled = false;
+          button.innerHTML = button.textContent.replace('Converting...', button.dataset.originalText);
+        }, 30000);
+      });
+    });
+
+ 
+    document.querySelectorAll('button[type="submit"]').forEach(button => {
+      button.dataset.originalText = button.textContent;
+    });
+  </script>
+</body>
+</html>
